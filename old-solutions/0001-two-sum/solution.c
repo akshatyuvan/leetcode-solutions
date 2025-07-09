@@ -3,14 +3,19 @@
  */
 int* twoSum(int* nums, int numsSize, int target, int* returnSize) {
     int* result= (int*)malloc(2*sizeof(int));
-    for(int i=0;i<numsSize;i++){
-        for(int j=i+1;j<numsSize;j++){
-            if(nums[i]+nums[j]==target){
-                result[0]=i;
-                result[1]=j;
-                *returnSize=2;
-                return result;
+    int left=0, right=1;
+    while(left<numsSize-1 && right<numsSize){
+        if(nums[left]+nums[right]!=target){
+            right++;
+            if(right==numsSize){
+                left++;
+                right=left+1;
             }
+        }else{
+            result[0]=left;
+            result[1]=right;
+            *returnSize=2;
+            return result;
         }
     }
     *returnSize=0;
