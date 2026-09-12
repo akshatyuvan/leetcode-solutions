@@ -1,46 +1,47 @@
-class Node {
-public:
-    int key, val;
-    Node* prev;
-    Node* next;
-    Node(int k, int v){
-        key=k;
-        val=v;
-        prev=nullptr;
-        next=nullptr;
-    }
-};
 class LRUCache {
 public:
-    unordered_map<int, Node*>mpp;
-    int capacity;
+   class Node {
+    public:
+        int key, val;
+        Node* next;
+        Node* prev;
+
+        Node(int _key, int _val) {
+            key = _key;
+            val = _val;
+            next = prev = nullptr;
+        }
+    };
+
+    int cap;
+    unordered_map<int, Node*> mpp;
     Node* head;
     Node* tail;
 
-    LRUCache(int capacity_) {
-        capacity=capacity_;
-        mpp.clear();
+    
+    void deleteNode(Node* node){
+        Node* prevNode=node->prev;
+        Node* afterNode=node->next;
+        prevNode->next=afterNode;
+        afterNode->prev=prevNode;
+    }
+    void insertAfterHead(Node* node){
+        Node* currafterHead=head->next;
+        head->next=node;
+        node->prev=head;
+        node->next=currafterHead;
+        currafterHead->prev = node;
+    }
+    LRUCache(int capacity) {
+        cap=capacity;
         head= new Node(-1,-1);
         tail= new Node(-1,-1);
         head->next=tail;
         tail->prev=head;
     }
-    void deleteNode(Node* node){
-        Node* prevnode=node->prev;
-        Node* afternode=node->next;
-        afternode->prev=prevnode;
-        prevnode->next=afternode;
-    }
-    void insertAfterHead(Node* node){
-        node->next=head->next;
-        head->next->prev=node;
-        head->next=node;
-        node->prev=head;
-    }
+    
     int get(int key) {
-        if(mpp.find(key)==mpp.end()){
-            return -1;
-        }
+        if(mpp.find(key)==mpp.end()) return -1;
         Node* node=mpp[key];
         deleteNode(node);
         insertAfterHead(node);
@@ -53,14 +54,13 @@ public:
             node->val=value;
             deleteNode(node);
             insertAfterHead(node);
-        }
-        else{
-            if(mpp.size()==capacity){
+        }else{
+            if(mpp.size()==cap){
                 Node* node=tail->prev;
                 mpp.erase(node->key);
                 deleteNode(node);
             }
-            Node* node=new Node(key, value);
+            Node* node=new Node(key,value);
             mpp[key]=node;
             insertAfterHead(node);
         }
