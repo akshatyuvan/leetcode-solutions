@@ -1,23 +1,26 @@
 class Solution {
 public:
-    void func(int ind,int sum, vector<int>& candidates, vector<vector<int>>& ans, vector<int>& val){
-        if(sum==0){
-            ans.push_back(val);
-            return;
-        }else if(sum<0 || ind==candidates.size()){
+    void sumrec(vector<vector<int>>& ans, vector<int>& arr, int target, int sum, int ind, vector<int>& candidates){
+        if(sum==target){
+            ans.push_back(arr);
             return;
         }
-        val.push_back(candidates[ind]);
-        func(ind,sum-candidates[ind],candidates,ans,val);
-        val.pop_back();
-        func(ind+1,sum,candidates,ans,val);
+        if(sum>target || ind>=candidates.size()){
+            return;
+        }
+        sum+=candidates[ind];
+        arr.push_back(candidates[ind]);
+        sumrec(ans, arr, target, sum, ind, candidates);
+        arr.pop_back();
+        sum-=candidates[ind];
+        sumrec(ans, arr, target, sum, ind+1, candidates);
     }
     vector<vector<int>> combinationSum(vector<int>& candidates, int target) {
         vector<vector<int>> ans;
-        vector<int> val;
-        int sum=target;
+        vector<int> arr;
+        int sum=0;
         int ind=0;
-        func(ind, sum,candidates,ans,val);
+        sumrec(ans, arr, target, sum, ind, candidates);
         return ans;
     }
 };
