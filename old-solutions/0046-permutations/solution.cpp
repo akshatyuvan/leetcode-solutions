@@ -1,19 +1,27 @@
 class Solution {
 public:
-    void func(int ind, vector<vector<int>>& ans, vector<int>& nums){
-        if(ind==nums.size()){
-            ans.push_back(nums);
+    void perrec(vector<vector<int>>& ans, vector<int>& arr, unordered_map<int,int>& mp, int n, vector<int>& nums){
+        if(arr.size()>=n){
+            ans.push_back(arr);
             return;
         }
-        for(int i=ind;i<nums.size();i++){
-            swap(nums[ind],nums[i]);
-            func(ind+1,ans,nums);
-            swap(nums[ind],nums[i]);
+        for(int i=0;i<n;i++){
+            if(mp[nums[i]]==0){
+                arr.push_back(nums[i]);
+                mp[nums[i]]=1;
+                perrec(ans,arr,mp,n,nums);
+                arr.pop_back();
+                mp[nums[i]]=0;
+            }
         }
     }
     vector<vector<int>> permute(vector<int>& nums) {
         vector<vector<int>> ans;
-        func(0,ans, nums);
+        vector<int> arr;
+        unordered_map<int,int> mp;
+        // int ind=0;
+        int n=nums.size();
+        perrec(ans, arr, mp, n, nums);
         return ans;
     }
 };
