@@ -1,19 +1,21 @@
 class Solution {
 public:
     vector<int> topKFrequent(vector<int>& nums, int k) {
-        priority_queue<pair<int, int>> h;
-        unordered_map<int,int> mp;
-        int n=nums.size();
-        for(int i=0;i<n;i++){
-            mp[nums[i]]++;
-        }
-        for(auto it:mp){
-            h.push({it.second, it.first});
-        }
         vector<int> ans;
+        unordered_map<int,int> freq;
+        priority_queue<pair<int,int>,vector<pair<int,int>>, greater<pair<int,int>>> minheap;
+        for(int i=0;i<nums.size();i++){
+            freq[nums[i]]++;
+        }
+        for(auto& [num,count]:freq){
+            minheap.push({count,num});
+            if(minheap.size()>k){
+                minheap.pop();
+            }
+        }
         for(int i=0;i<k;i++){
-            ans.push_back(h.top().second);
-            h.pop();
+            ans.push_back(minheap.top().second);
+            minheap.pop();
         }
         return ans;
     }
